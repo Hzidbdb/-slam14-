@@ -1,1 +1,13 @@
 /build/
+/build-*/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+/experiments/depth/*.ply
+/experiments/depth/*.npy
+/experiments/maixcam/result/
+/ch07/orb/build/
+/orb-*.png

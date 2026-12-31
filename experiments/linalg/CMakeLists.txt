@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.14)
+project(slam14_linalg LANGUAGES C)
+
+add_library(slam14_linalg STATIC src/vec.c src/mat.c)
+target_include_directories(slam14_linalg PUBLIC src)
+target_compile_features(slam14_linalg PUBLIC c_std_99)
+if(NOT MSVC)
+    target_link_libraries(slam14_linalg PUBLIC m)
+endif()
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    include(CTest)
+endif()
+if(BUILD_TESTING)
+    add_executable(test_slam14_linalg test_linalg.c)
+    target_link_libraries(test_slam14_linalg PRIVATE slam14_linalg)
+    add_test(NAME linalg COMMAND test_slam14_linalg)
+endif()

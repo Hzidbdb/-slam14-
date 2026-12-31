@@ -25,7 +25,7 @@ void mat_vec_madd(const double *restrict A, const double *restrict x,
                   const double *restrict y, double *restrict out, int m, int n);
 
 // solve Ax = b by Gaussian elimination with partial pivoting (A is n×n, in-place modified)
-// returns 0 on success, -1 if singular
+// returns 0 on success, -1 if n <= 0 or singular
 int mat_solve(double *A, double *x, const double *b, int n);
 
 // A = A + alpha * x * x^T   (rank-1 update, common in quasi-Newton / normal equations)

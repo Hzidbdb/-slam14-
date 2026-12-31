@@ -106,9 +106,11 @@ static void swap_rows(double *A, double *b, int n, int r1, int r2)
     b[r1] = b[r2];
     b[r2] = tmp;
 }
-// 返回0表示成功，-1表示矩阵奇异
+// 返回0表示成功，-1表示维度无效或矩阵奇异
 int mat_solve(double *A, double *x, const double *b, int n)
 {
+    if (n <= 0) return -1;
+
     // copy b into x (will be transformed into the solution)
     memcpy(x, b, (size_t)n * sizeof(double));
 

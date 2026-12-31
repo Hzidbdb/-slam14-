@@ -1,14 +1,21 @@
 # 视觉 SLAM 十四讲 · 学习笔记
 
-记录我在学习《视觉 SLAM 十四讲》时遇到的问题和一些体会。先从一个可以直接跑的例子开始。
+从拟合一条曲线开始，到拿两张图做匹配，再到用棋盘格算位姿。这里放的是读书时动手写过的练习，以及后来把这些计算搬上智能车时留下的记录。
 
-## 高斯–牛顿法能从 100 个点里找回一条曲线吗？
+## 按问题找代码
 
-用 $y = \exp(ax^2 + bx + c)$ 生成 100 个点。生成数据时取 $(a,b,c)=(1,2,1)$，拟合时故意从 $(2,-1,5)$ 出发。先关掉噪声看计算对不对，再加回噪声看结果会偏多少。
+| 练习 | 可以动手验证的问题 | 入口 |
+| --- | --- | --- |
+| 第 6 讲 · 非线性优化 | 同一组观测，手写高斯–牛顿、Ceres、g2o 会算出同一条曲线吗？ | [三种写法和拟合图](ch06/) |
+| 第 7 讲 · 特征匹配 | 把图向右移 27 像素、向下移 13 像素，ORB 能找回多少对正确匹配？ | [ORB 与汉明距离](ch07/orb/) |
+| 第 7 讲 · 位姿估计 | 棋盘格上的点都在同一平面，EPnP 该怎么选控制点？ | [NumPy 版 EPnP 与 LM](ch07/pnp/) |
+| 扩展 · 点云 | 一张等深图为什么会被过滤得一个点都不剩？ | [深度反投影与 PLY](experiments/depth/) |
+| 扩展 · 平面投影 | 斜着看 A4 纸，半径 6 cm 的圆在画面里是什么样？ | [OpenCV 与 MaixCAM](experiments/maixcam/) |
+| 扩展 · 手写线代 | 一次展开四项的点积，遇到三维向量怎么办？ | [C99 向量和矩阵](experiments/linalg/) |
 
-### 在 Ubuntu 上跑一遍
+## 第一次跑
 
-在仓库根目录打开终端。需要 C++11、CMake 3.14 或更新版本，以及 Eigen 3.3 或更新版本。
+先试第 6 讲的手写版和 C 语言线代练习。下面的命令在 Ubuntu 仓库根目录执行，默认构建只需要 C/C++ 编译器、CMake 3.14 以上和 Eigen 3.3 以上。
 
 ```bash
 sudo apt update
@@ -20,16 +27,39 @@ cmake --build build
 (cd build && ctest --output-on-failure)
 ```
 
-看输出中每一行的 `cost` 和 `abc`。关闭噪声时，参数应该回到 `1 2 1`，残差平方和接近零。开启噪声时，观测点不再恰好落在曲线上，最后的 `cost` 通常大于零。
+第一遍从 `(2, -1, 5)` 出发，应该能找回 `(1, 2, 1)`。第二遍加上噪声后，观察每一步的参数和残差平方和。
 
-### 对照代码看一次迭代
+### 可选的 C++ 练习
 
-1. [计算残差](Newton_slam/slam_newton.cpp)。令 $f_i = \exp(ax_i^2+bx_i+c)$，取 $r_i = y_i-f_i$，总代价为 $\sum_i r_i^2$。
-2. 代码把梯度写成列向量 $J_i = -f_i [x_i^2, x_i, 1]^T$。容易漏掉这个负号，因为这里用的是观测值减预测值。
-3. 累加 $H = \sum_i J_i J_i^T$ 和 $b_{\mathrm{rhs}} = -\sum_i J_i r_i$，用 Eigen 的 LDLT 分解求解 $H\Delta = b_{\mathrm{rhs}}$。
-4. 先用新参数计算代价，再决定是否接受这一步。代价没有下降时，保留上一次的参数并停止。
+下列选项可以单独打开。三个都打开时需要 C++17、Ceres 2.x、g2o 和 OpenCV 开发包。CMake 找不到自定义安装目录时，参看[第 6 讲的环境笔记](ch06/README.md#环境笔记)。
 
-原来用 OpenCV 生成噪声的版本保留在 [master 分支](https://github.com/Hzidbdb/-slam14-/tree/master/Newton_slam/build)。这里用 C++ 标准库生成噪声，把源码和构建目录分开了。想看带阻尼的做法，可以接着读 [tiny_vio 里的 LM 求解器](https://github.com/Hzidbdb/tiny_vio/tree/main/tiny_opt)。
+```bash
+cmake -S . -B build-all -DCMAKE_BUILD_TYPE=Release \
+    -DSLAM14_WITH_CERES=ON -DSLAM14_WITH_G2O=ON -DSLAM14_WITH_ORB=ON
+cmake --build build-all
+(cd build-all && ctest --output-on-failure)
+```
+
+要看拟合结果，打开 `build-all/fit.png`。要看匹配连线，打开 `build-all/ch07/orb/demo-good.png`。没有本地照片也能跑。
+
+### Python 离线实验
+
+在装有 NumPy 和 OpenCV 的 Python 3 环境执行。测试使用合成数据，无需下载模型或打开摄像头。
+
+```bash
+python -m pip install "numpy>=1.22" opencv-python
+python -B -m unittest discover -s ch07/pnp -v
+python -B -m unittest discover -s experiments/depth -v
+python -B -m unittest discover -s experiments/maixcam -v
+```
+
+## 按当时的顺序翻一遍
+
+- **4 月**　先写高斯–牛顿，再把同一个残差交给 Ceres 和 g2o。做 ORB 的时候，第二张图的关键点找对了，算描述子却又传了第一张图。后来的合成平移测试就用来抓这个错误。
+- **6 月**　从深度图反投影到点云，又试了纸面投影。一个要给像素补上深度，另一个利用已知平面的四个角点。
+- **7 月**　把矩阵运算、LM、EKF 和 PnP 拆成小模块。留下了 [12 份排错、测试和移植记录](notes/july/)。后来加入 IMU 预积分和滑动窗口的版本在 [tiny_vio](https://github.com/Hzidbdb/tiny_vio)。
+
+想看改之前的代码，可以翻[学习原稿](https://github.com/Hzidbdb/-slam14-/tree/e65223afa4624d10ed642587d49f918838f0936e)。原稿保留了当时的错误和注释，部分 Python 脚本只摘录计算过程。运行时请用当前分支。
 
 <details>
 <summary>第 15 讲 · 这里是不是来过？</summary>
