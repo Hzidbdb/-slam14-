@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="494" viewBox="0 0 920 494" role="img" aria-labelledby="title desc">
+  <title id="title">Hzidbdb · 2026 年的回环</title>
+  <desc id="desc">六个仓库按首次提交日期串成一条心形路线。小车从 SLAM 十四讲出发，走过仿真、智能车、tiny_vio 和 C251，最后回到起点。</desc>
+  <defs>
+    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#263646" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="route" x1="0" x2="1" y1="0" y2=".4">
+      <stop stop-color="#83efdb"/><stop offset=".54" stop-color="#d9efa9"/><stop offset="1" stop-color="#ffc484"/>
+    </linearGradient>
+    <path id="lap" d="M460 158 C405 52 239 67 239 193 C239 235 264 268 302 300 C349 340 419 381 460 428 C501 381 571 340 618 300 C656 268 681 235 681 193 C681 67 515 52 460 158Z"/>
+    <g id="pin" stroke="currentColor">
+      <circle r="9" fill="#101b2a" stroke-width="2.5"/>
+      <circle r="3" fill="currentColor"/>
+    </g>
+    <g id="cross" stroke="#5e778e" stroke-width="1.5">
+      <path d="M0 -6V6M-6 0H6"/>
+    </g>
+  </defs>
+  <style>
+    text{font-family:'Cascadia Mono',Consolas,'Liberation Mono',monospace;fill:#f7faf9}
+    .label{font-size:21px;font-weight:bold}
+    .date{font-size:17px;fill:#a8bccd;letter-spacing:1px}
+    .stamp{font-size:15px;letter-spacing:2px;fill:#a8bccd}
+    .car{
+      offset-path:path('M460 158 C405 52 239 67 239 193 C239 235 264 268 302 300 C349 340 419 381 460 428 C501 381 571 340 618 300 C656 268 681 235 681 193 C681 67 515 52 460 158Z');
+      offset-anchor:0 0;
+      offset-distance:14%;
+      animation:drive 14s linear infinite;
+    }
+    @keyframes drive{0%{offset-distance:0%}95%,100%{offset-distance:100%}}
+    @media (prefers-reduced-motion:reduce){.car{animation:none}}
+    @supports not (offset-path:path('M0 0L1 1')){.car{display:none}}
+  </style>
+  <rect width="920" height="494" rx="18" fill="#0f1927"/>
+  <rect width="920" height="494" rx="18" fill="url(#paper)"/>
+  <g class="stamp">
+    <circle cx="39" cy="36" r="4" fill="#84efdb"/>
+    <text x="54" y="42" class="stamp">LOOP CLOSURE</text>
+    <text x="885" y="42" text-anchor="end" class="stamp">2026  /  06 WAYPOINTS</text>
+  </g>
+  <use xlink:href="#cross" x="40" y="454"/><use xlink:href="#cross" x="880" y="454"/>
+  <use xlink:href="#lap" fill="none" stroke="url(#route)" stroke-width="15" opacity=".085"/>
+  <use xlink:href="#lap" fill="none" stroke="url(#route)" stroke-width="3.5"/>
+  <g stroke="#849aae" fill="none" stroke-width="1.4" stroke-dasharray="3 4">
+    <path d="M460 148V94 M229 193H191 M292 300H238 M470 428H513 M628 300H688 M691 193H729"/>
+  </g>
+  <g color="#86efdc">
+    <use xlink:href="#pin" x="239" y="193"/>
+    <use xlink:href="#pin" x="302" y="300"/>
+  </g>
+  <g color="#ffc484">
+    <use xlink:href="#pin" x="618" y="300"/>
+    <use xlink:href="#pin" x="681" y="193"/>
+  </g>
+  <use xlink:href="#pin" x="460" y="428" color="#e9e59e"/>
+  <use xlink:href="#pin" x="460" y="158" color="#c5efb7"/>
+  <g text-anchor="middle">
+    <text class="date" x="460" y="51">04.15</text>
+    <text class="label" x="460" y="78">-slam14-</text>
+    <text class="stamp" x="460" y="234">FOR</text>
+    <text x="460" y="281" font-size="43" font-weight="bold">Hzidbdb</text>
+    <path d="M431 306H451 M469 306H489" stroke="#87a0b6" stroke-width="1.5"/>
+    <circle cx="460" cy="306" r="3" fill="#ffc484"/>
+  </g>
+  <g text-anchor="end">
+    <text class="date" x="178" y="185">04.20</text>
+    <text class="label" x="178" y="212">slam</text>
+    <text class="date" x="227" y="292">05.09</text>
+    <text class="label" x="227" y="319">finally-rmtest</text>
+  </g>
+  <text class="date" x="527" y="420">05.16</text>
+  <text class="label" x="527" y="447">znc</text>
+  <text class="date" x="701" y="292">07.27</text>
+  <text class="label" x="701" y="319">tiny_vio</text>
+  <text class="date" x="741" y="185">09.13</text>
+  <text class="label" x="741" y="212">Keil C251</text>
+  <g class="car">
+    <g fill="#0d1420" stroke="#e1eaf3" stroke-width="1">
+      <rect x="-13" y="-11" width="9" height="22" rx="2"/>
+      <rect x="4" y="-11" width="9" height="22" rx="2"/>
+    </g>
+    <rect x="-16" y="-8" width="32" height="16" rx="5" fill="#fff7dc" stroke="#101b2a" stroke-width="1.8"/>
+    <rect x="-9" y="-5" width="15" height="10" rx="3" fill="#2d4c68"/>
+    <path d="M2 -4V4" stroke="#8ce9dd" stroke-width="3"/>
+    <path d="M-14 -5V-2M-14 2V5" stroke="#f75e5e" stroke-width="2.5"/>
+    <path d="M16 -5L42 -11V11L16 5Z" fill="#fff3a5" opacity=".18"/>
+  </g>
+</svg>
