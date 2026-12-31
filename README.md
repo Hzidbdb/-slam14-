@@ -59,7 +59,7 @@ python -B -m unittest discover -s experiments/maixcam -v
 - **6 月**　从深度图反投影到点云，又试了纸面投影。一个要给像素补上深度，另一个利用已知平面的四个角点。
 - **7 月**　把矩阵运算、LM、EKF 和 PnP 拆成小模块。留下了 [12 份排错、测试和移植记录](notes/july/)。后来加入 IMU 预积分和滑动窗口的版本在 [tiny_vio](https://github.com/Hzidbdb/tiny_vio)。
 
-想看改之前的代码，可以翻[学习原稿](https://github.com/Hzidbdb/-slam14-/tree/e65223afa4624d10ed642587d49f918838f0936e)。原稿保留了当时的错误和注释，部分 Python 脚本只摘录计算过程。运行时请用当前分支。
+还记得以前的文件名？可以从[文件对照表](notes/)找到原稿和整理版。也可以直接翻[学习原稿](https://github.com/Hzidbdb/-slam14-/tree/e65223afa4624d10ed642587d49f918838f0936e)。原稿保留了当时的错误和注释，部分 Python 脚本只摘录计算过程。运行时请用当前分支。
 
 <details>
 <summary>第 15 讲 · 这里是不是来过？</summary>

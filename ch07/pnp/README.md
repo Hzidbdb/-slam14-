@@ -21,6 +21,24 @@ python test_epnp.py
 
 `make_checkerboard(7, 10, 25)` 生成 70 个内角点，按行排列。这里假设相邻角点相距 25 毫米，打印后要按实际尺寸填写。测试直接生成坐标，不需要打印或读取图片。
 
+### 找到了 70 个角点，为什么还算不出位姿？
+
+最早的 C 版设置了 `PNP_MAX_POINTS = 60` 和 `LM_MAX_RESIDUALS = 120`。一块 7 × 10 的棋盘格需要 **70 个点和 140 个残差**，因为每个角点在图像上都有横、纵两个坐标。这版代码在输入检查时就会返回 `-1`。
+
+点数能放下之后，还要检查几何结果。下面的例子用已知旋转和平移生成无噪声像素，再把像素交给求解器。在本目录启动 Python 即可复现。
+
+```python
+from epnp import make_checkerboard, pnp_solve_py
+from test_epnp import K, project
+
+board = make_checkerboard(7, 10, 25)
+pixels = project(board)
+R, t, iterations, rms = pnp_solve_py(board, pixels, *K)
+print(len(board), t.round(4), rms)
+```
+
+平移应为 `[-80, -60, 740]` 毫米，重投影 RMS 应低于 `1e-6` 像素。[自动测试](test_epnp.py)还检查了旋转矩阵。拿同一组点对照 [tiny_vio 的 3c6d0a7 版](https://github.com/Hzidbdb/tiny_vio/blob/3c6d0a732018e1c45189fcd36ff3faa156b9c46d/tiny_pnp/tiny_pnp.c)时，虽然点数上限已增至 80，函数也返回了 0，这个共面样例的重投影 RMS 仍约为 2774 像素。判断位姿是否可信时，要把估计值投回图像和观测点比较。
+
 ## 对照原稿看计算方向
 
 1. 在主轴上求出重心坐标后，用归一化像素建立线性方程。直接对矩阵 $M$ 做奇异值分解，避免先形成 $M^T M$。利用控制点间的距离恢复尺度。只有四、五个空间点时，尝试多个初值求解距离约束。

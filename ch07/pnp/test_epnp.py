@@ -38,6 +38,7 @@ class PoseTest(unittest.TestCase):
     def test_planar(self):
         board = make_checkerboard(7, 10, 25)
         self.check_pose(board, False)
+        self.check_pose(board, True)
         self.check_pose(board @ R + [40, 25, 10], True)
         self.check_pose(make_checkerboard(2, 2, 25), False)
 
